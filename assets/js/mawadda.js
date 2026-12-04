@@ -189,9 +189,10 @@
   }
 
   function cover() {
-    var m = C.meta, s = t(m.series);
+    var m = C.meta;
     return '<section class="cover" id="cover" aria-labelledby="cover-title"><div class="cover-frame">' +
-      '<div class="cover-series"><div class="series-box"><p>' + esc(s[0]) + '</p><p>' + esc(s[1]) + '<br>' + esc(s[2]) + '</p></div></div>' +
+      // The sermon series (meta.series) is left off, so the guide is not tied to one week of the year.
+      '<div class="cover-series" aria-hidden="true"></div>' +
       '<div class="cover-photo"><span class="blk blk-taupe" aria-hidden="true"></span><span class="blk blk-khaki" aria-hidden="true"></span>' +
       '<picture><source srcset="/assets/img/mawadda/cover.webp" type="image/webp">' +
       '<img src="/assets/img/mawadda/cover.jpg" width="1024" height="1536" alt="' + esc(u('coverAlt')) + '" fetchpriority="high"></picture></div>' +

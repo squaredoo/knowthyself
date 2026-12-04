@@ -80,9 +80,6 @@ img{max-width:100%}
 .cover-photo img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 45%}
 .blk{display:none}
 .cover-series{display:flex;justify-content:center;padding:22px 20px 0}
-.series-box{width:min(300px,100%);font-family:var(--f-label);font-size:.95rem;line-height:1.75;color:var(--ink-strong);text-align:center}
-.series-box p{padding:6px 4px;border-bottom:1.5px dashed var(--ink)}
-.series-box p:first-child{border-top:1.5px dashed var(--ink)}
 .cover-text{padding:18px 20px 30px;text-align:center}
 .cover-text h1{font-size:clamp(2.6rem,11vw,5.2rem)}
 .nw{white-space:nowrap}
@@ -330,7 +327,6 @@ dialog.weeks::backdrop{background:rgba(31,40,38,.45)}
   .cover-series{grid-column:1;grid-row:1;position:relative;align-items:flex-start;justify-content:center;padding:30mm 17mm 0 22mm}
   html[dir="rtl"] .cover-series{padding:30mm 22mm 0 17mm}
   .cover-series::before{content:"";position:absolute;top:-4px;inset-inline-start:-4px;width:18mm;height:72mm;background:var(--teal)}
-  .series-box{font-size:10.5pt}
   .blk{display:block;position:absolute;inset-inline-end:100%;z-index:1}
   .blk-taupe{top:0;width:26mm;height:26mm;background:var(--taupe)}
   .blk-khaki{top:26mm;width:14mm;height:35mm;background:var(--khaki)}
