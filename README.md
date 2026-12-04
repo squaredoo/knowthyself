@@ -38,7 +38,7 @@ assets/files/mawadda-*.pdf The printable guide in Arabic and English
 
 Worksheet answers are kept in local storage on the device (`mawadda.v1`), one record per week. `?lang=en` opens the English version.
 
-On the homepage it is the wide tile at the end (`cards.mawadda` in `content/home/<lang>.js`). Its buttons (use the guide, download the Arabic or English PDF) are listed in `ACTIONS` in `assets/js/home.js`; add a line there and a label in the three language files to offer another option.
+On the homepage it is the wide tile at the end (`cards.mawadda` in `content/home/<lang>.js`). It opens the guide in the homepage language (Danish gets English). The PDF downloads are inside the guide: in the **Download PDF** menu in its top bar, and at the bottom of the page. Add more items to that menu in `PDFS` / `topBar()` in `assets/js/mawadda.js`.
 
 ## Editing text
 

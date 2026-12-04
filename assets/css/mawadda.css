@@ -56,8 +56,16 @@ img{max-width:100%}
 .home img{width:30px;height:30px}
 .actions{display:flex;gap:6px}
 .actions .btn{padding-inline:14px}
+.dl-menu{position:relative}
+.dl-list{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:40;min-width:220px;padding:6px;background:#fff;border:1px solid var(--edge);border-radius:14px;box-shadow:0 12px 30px rgba(46,45,44,.16)}
+.dl-list[hidden]{display:none}
+.dl-list a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;font-family:var(--f-label);font-size:1rem;color:var(--title);text-decoration:none;white-space:nowrap}
+.dl-list a:hover{background:var(--zebra)}
+.t-short{display:none}
+[tabindex="-1"]:focus{outline:none}
 @media (max-width:560px){
   .topbar .t{display:none}
+  .topbar .t-short{display:inline}
   .actions .btn[data-act="share"],.actions .btn[data-act="print"]{width:44px;padding:0}
 }
 

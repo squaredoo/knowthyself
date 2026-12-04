@@ -18,7 +18,7 @@ SQ.register('home', 'da', {
     marital: { title: 'Er du klar til ægteskab?', desc: 'For dem, der skal giftes: en vurdering af det grundlæggende i ægteskabet.', cta: 'Start vurderingen' },
     afterlife: { title: 'Er du klar til at tage afsked?', desc: 'Vurdér din åndelige og praktiske parathed, og find enkle skridt til at styrke dit forhold til Allah.', cta: 'Start vurderingen' },
     waseya: { title: 'Interaktivt islamisk testamente', desc: 'En enkel skabelon til et testamente efter tolvershiitisk (ja‘fari) retslære – med gæld, rettigheder og tredjedelen.', cta: 'Begynd på testamentet' },
-    mawadda: { title: 'Majlis al-Mawadda: Den ugentlige familiesamling', desc: 'En praktisk guide til forældre om at holde en ugentlig samling i hjemmet, med idéen bag, programmet og arbejdsark til før og efter. Guiden findes på arabisk og engelsk. Brug den her på hjemmesiden, eller hent den til udskrift.', actions: { open: 'Brug guiden på hjemmesiden', pdfAr: 'Hent PDF (arabisk)', pdfEn: 'Hent PDF (engelsk)' } }
+    mawadda: { title: 'Majlis al-Mawadda: Den ugentlige familiesamling', desc: 'En praktisk guide til forældre om at holde en ugentlig samling i hjemmet, med idéen bag, programmet og arbejdsark til før og efter. Guiden findes på arabisk og engelsk. Brug den her på hjemmesiden, eller hent den til udskrift.', cta: 'Åbn guiden' }
   },
   closing: { ar: 'يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللهَ وَلْتَنْظُرْ نَفْسٌ مَا قَدَّمَتْ لِغَدٍ', meaning: '»I, som tror! Frygt Allah, og lad hver sjæl se efter, hvad den har sendt forud til i morgen.«', src: 'Sura al-Hashr, vers 18' },
   dua: 'اللهم صلّ على محمد وآل محمد<br>وعجّل فرجهم والعن أعداءهم',

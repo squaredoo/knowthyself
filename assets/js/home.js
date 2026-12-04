@@ -17,30 +17,9 @@
   };
   var ORDER = ['husband', 'father', 'wife', 'mother', 'taghaaful', 'major', 'goals', 'marital', 'afterlife', 'waseya', 'mawadda'];
 
-  // Tiles with more than one way in (use it on the site, download it, ...).
-  // Each action's label is cards.<key>.actions.<action key> in /content/home/<lang>.js.
-  // To add an option, add a line here and its label in the three language files.
-  var ACTIONS = {
-    mawadda: [
-      // The guide is in Arabic and English, so Danish visitors get the English version.
-      { key: 'open', href: function () { return '/mawadda?lang=' + (SQ.lang === 'ar' ? 'ar' : 'en'); }, primary: true },
-      { key: 'pdfAr', href: '/assets/files/mawadda-ar.pdf', download: 'مجلس المودة - دليل الاجتماع العائلي الأسبوعي.pdf' },
-      { key: 'pdfEn', href: '/assets/files/mawadda-en.pdf', download: 'Majlis al-Mawadda - Weekly Family Gathering Guide.pdf' }
-    ]
-  };
+  // Where a tile links somewhere other than /<key>. The guide has no Danish version, so Danish visitors get the English one.
+  var HREF = { mawadda: function () { return '/mawadda?lang=' + (SQ.lang === 'ar' ? 'ar' : 'en'); } };
   var WIDE = { mawadda: true };   // spans the full width of the grid
-  var DOWNLOAD_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
-
-  // The buttons of a tile with ACTIONS get their own row, so on a phone they can use the full width of the tile.
-  function cardButtons(k, card) {
-    if (!ACTIONS[k]) return '<a class="btn" href="/' + k + '">' + card.cta + '</a>';
-    return '</div><div class="card-actions">' + ACTIONS[k].map(function (a) {
-      var href = typeof a.href === 'function' ? a.href() : a.href;
-      return '<a class="btn' + (a.primary ? ' primary' : '') + '" href="' + href + '"' +
-        (a.download ? ' download="' + SQ.esc(a.download) + '"' : '') + '>' +
-        (a.download ? DOWNLOAD_ICON : '') + card.actions[a.key] + '</a>';
-    }).join('') + '</div>';
-  }
 
   function render() {
     var c = SQ.content('home');
@@ -54,8 +33,8 @@
     ORDER.forEach(function (k) {
       var card = c.cards[k];
       if (!card) return;
-      h += '<article class="home-card' + (WIDE[k] ? ' wide' : '') + (ACTIONS[k] ? ' has-actions' : '') + '"><div class="avatar">' + ICONS[k] + '</div><div><h2>' + card.title + '</h2><p>' + card.desc + '</p>' +
-        cardButtons(k, card) + '</div></article>';
+      h += '<article class="home-card' + (WIDE[k] ? ' wide' : '') + '"><div class="avatar">' + ICONS[k] + '</div><div><h2>' + card.title + '</h2><p>' + card.desc + '</p>' +
+        '<a class="btn" href="' + (HREF[k] ? HREF[k]() : '/' + k) + '">' + card.cta + '</a></div></article>';
     });
     h += '</div>';
     h += '<section class="closing"><div class="closing-line"></div>' + SQ.quote(c.closing, 'verse') +

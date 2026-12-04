@@ -28,7 +28,10 @@
 
   function pickLang() {
     var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'ar' || q === 'en') return q;
+    if (q === 'ar' || q === 'en') {
+      try { localStorage.setItem(LANG_KEY, q); } catch (e) { /* storage blocked */ }   // ?lang is taken out of the address after loading
+      return q;
+    }
     try {
       var s = localStorage.getItem(LANG_KEY);
       if (s === 'ar' || s === 'en') return s;
@@ -159,11 +162,25 @@
 
   /* ---------- page parts ---------- */
 
+  // Saved-file names stay in Latin letters: some browsers drop an Arabic name and save the file as "download".
+  var PDFS = [
+    { key: 'pdfAr', href: '/assets/files/mawadda-ar.pdf', name: 'Majlis-al-Mawadda-Arabic.pdf' },
+    { key: 'pdfEn', href: '/assets/files/mawadda-en.pdf', name: 'Majlis-al-Mawadda-English.pdf' }
+  ];
+  function pdfLinks(cls) {
+    return PDFS.map(function (p) {
+      return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + p.href + '" download="' + esc(p.name) + '">' + icon('down') + esc(u(p.key)) + '</a>';
+    }).join('');
+  }
+
   function topBar() {
     return '<header class="topbar">' +
       '<a class="home" href="/"><img src="/assets/img/logo.svg" alt="" width="30" height="30"><span class="t">' + esc(u('portal')) + '</span></a>' +
       '<div class="actions">' +
       '<button type="button" class="btn ghost" data-act="lang" lang="' + (lang === 'ar' ? 'en' : 'ar') + '">' + esc(u('switchTo')) + '</button>' +
+      '<div class="dl-menu"><button type="button" class="btn ghost" data-act="dl" aria-label="' + esc(u('download')) + '" aria-expanded="false" aria-controls="dl-list">' +
+      icon('down') + '<span class="t">' + esc(u('download')) + '</span><span class="t-short" aria-hidden="true">PDF</span></button>' +
+      '<div class="dl-list" id="dl-list" hidden>' + pdfLinks('') + '</div></div>' +
       '<button type="button" class="btn ghost" data-act="share" aria-label="' + esc(u('share')) + '">' + icon('share') + '<span class="t">' + esc(u('share')) + '</span></button>' +
       '<button type="button" class="btn ghost" data-act="print" aria-label="' + esc(u('print')) + '">' + icon('print') + '<span class="t">' + esc(u('print')) + '</span></button>' +
       '</div></header>';
@@ -316,9 +333,7 @@
   }
 
   function footer() {
-    return '<footer class="foot"><h2 class="foot-title">' + esc(u('printable')) + '</h2><div class="dl">' +
-      '<a class="btn" href="/assets/files/mawadda-ar.pdf" download="مجلس المودة - دليل الاجتماع العائلي الأسبوعي.pdf">' + icon('down') + esc(u('pdfAr')) + '</a>' +
-      '<a class="btn" href="/assets/files/mawadda-en.pdf" download="Majlis al-Mawadda - Weekly Family Gathering Guide.pdf">' + icon('down') + esc(u('pdfEn')) + '</a></div>' +
+    return '<footer class="foot"><h2 class="foot-title">' + esc(u('printable')) + '</h2><div class="dl">' + pdfLinks('btn') + '</div>' +
       '<p class="privacy">' + esc(u('savedHere')) + '</p><p class="foot-links"><a href="/">' + esc(u('portal')) + '</a></p></footer>';
   }
 
@@ -464,10 +479,22 @@
     if (d.close) d.close(); else d.removeAttribute('open');
   }
 
+  // Scrolls to a section without putting #id in the address.
   function goTo(id) {
     var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ block: 'start' });
+    if (!el) return;
+    el.scrollIntoView({ block: 'start' });
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
   }
+
+  function setMenu(open) {
+    var b = app.querySelector('[data-act="dl"]'), list = document.getElementById('dl-list');
+    if (!b || !list) return;
+    list.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function menuOpen() { var list = document.getElementById('dl-list'); return !!list && !list.hidden; }
 
   function switchLang() {
     var anchor = currentSection(), ratio = 0, el = anchor && document.getElementById(anchor);
@@ -554,10 +581,14 @@
       r.dataset.was = '';
       return;
     }
+    var tab = e.target.closest('.tab');
+    if (tab && !(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); goTo(tab.getAttribute('href').slice(1)); return; }
+    if (e.target.closest('.dl-list a')) { setMenu(false); return; }   // the download itself goes ahead
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var act = b.dataset.act;
-    if (act === 'lang') switchLang();
+    if (act === 'dl') setMenu(!menuOpen());
+    else if (act === 'lang') switchLang();
     else if (act === 'share') share();
     else if (act === 'print') window.print();
     else if (act === 'new-week') newWeek();
@@ -582,9 +613,20 @@
       app.querySelectorAll('[data-fu] [data-k]').forEach(fillOne);
     }
   });
+  document.addEventListener('click', function (e) { if (menuOpen() && !e.target.closest('.dl-menu')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuOpen()) { setMenu(false); app.querySelector('[data-act="dl"]').focus(); }
+  });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('beforeprint', function () { app.querySelectorAll('textarea').forEach(autosize); });
 
   render();
   if (location.hash && document.getElementById(location.hash.slice(1))) goTo(location.hash.slice(1));
+  // Keep the address plain (/mawadda): ?lang has been read and saved, and #section has been scrolled to.
+  var params = new URLSearchParams(location.search);
+  if (params.has('lang') || location.hash) {
+    params.delete('lang');
+    var rest = params.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '')); } catch (e) { /* not allowed */ }
+  }
 })();
