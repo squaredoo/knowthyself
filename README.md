@@ -40,6 +40,8 @@ Worksheet answers are kept in local storage on the device (`mawadda.v1`), one re
 
 On the homepage it is the wide tile at the end (`cards.mawadda` in `content/home/<lang>.js`). It opens the guide in the homepage language (Danish gets English). The PDF downloads are inside the guide: in the **Download PDF** menu in its top bar, and at the bottom of the page. Add more items to that menu in `PDFS` / `topBar()` in `assets/js/mawadda.js`.
 
+The same menu offers a **filled copy with your answers**: the guide's print layout (one A4 page per part, like the approved PDFs) with this week's answers, which the visitor saves with the browser's *Save as PDF*. It is made on the device, so answers are never sent anywhere. For printing, typed answers are shown as wrapping text so long ones are not cut off, each worksheet page carries the week, and the suggested file name is the guide's title plus the week (`preparePrint()` in `assets/js/mawadda.js`).
+
 ## Editing text
 
 Open the language file and change the text. For example, question 3 of the husband quiz is `questions[2]` in `content/husband/ar.js`, `en.js` and `da.js`. Keep the three files in the same order.

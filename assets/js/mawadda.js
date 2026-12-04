@@ -114,7 +114,8 @@
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     down: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
-    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'
   };
   function icon(n) {
     if (n === 'check') {
@@ -127,7 +128,7 @@
   /* ---------- building blocks ---------- */
 
   function sheetHead(p) {
-    return '<header class="sheet-head"><p class="kicker">' + esc(t(p.header)) + '</p>' +
+    return '<header class="sheet-head">' + (p.id === 'idea' ? '' : '<p class="print-week" aria-hidden="true"></p>') + '<p class="kicker">' + esc(t(p.header)) + '</p>' +
       '<h2 class="display title" id="' + p.id + '-title">' + esc(t(p.title)) + '</h2>' +
       (p.lead ? '<p class="lead">' + esc(t(p.lead)) + '</p>' : '') + '</header>';
   }
@@ -180,7 +181,8 @@
       '<button type="button" class="btn ghost" data-act="lang" lang="' + (lang === 'ar' ? 'en' : 'ar') + '">' + esc(u('switchTo')) + '</button>' +
       '<div class="dl-menu"><button type="button" class="btn ghost" data-act="dl" aria-label="' + esc(u('download')) + '" aria-expanded="false" aria-controls="dl-list">' +
       icon('down') + '<span class="t">' + esc(u('download')) + '</span><span class="t-short" aria-hidden="true">PDF</span></button>' +
-      '<div class="dl-list" id="dl-list" hidden>' + pdfLinks('') + '</div></div>' +
+      '<div class="dl-list" id="dl-list" hidden>' + pdfLinks('') + '<div class="dl-sep" role="separator"></div>' +
+      '<button type="button" data-act="filled">' + icon('pen') + esc(u('filled')) + '</button></div></div>' +
       '<button type="button" class="btn ghost" data-act="share" aria-label="' + esc(u('share')) + '">' + icon('share') + '<span class="t">' + esc(u('share')) + '</span></button>' +
       '<button type="button" class="btn ghost" data-act="print" aria-label="' + esc(u('print')) + '">' + icon('print') + '<span class="t">' + esc(u('print')) + '</span></button>' +
       '</div></header>';
@@ -333,8 +335,16 @@
   }
 
   function footer() {
-    return '<footer class="foot"><h2 class="foot-title">' + esc(u('printable')) + '</h2><div class="dl">' + pdfLinks('btn') + '</div>' +
+    return '<footer class="foot"><h2 class="foot-title">' + esc(u('printable')) + '</h2><div class="dl">' + pdfLinks('btn') +
+      '<button type="button" class="btn" data-act="filled">' + icon('pen') + esc(u('filled')) + '</button></div>' +
       '<p class="privacy">' + esc(u('savedHere')) + '</p><p class="foot-links"><a href="/"><img src="/assets/img/logo.svg" alt="" width="26" height="26">' + esc(u('portal')) + '</a></p></footer>';
+  }
+
+  function filledDialog() {
+    return '<dialog class="weeks filled" id="filled" aria-labelledby="filled-title"><form method="dialog" class="weeks-in">' +
+      '<h2 id="filled-title">' + esc(u('filledTitle')) + '</h2><div class="filled-text" data-filled></div>' +
+      '<div class="weeks-foot"><button class="btn ghost" value="close">' + esc(u('close')) + '</button>' +
+      '<button type="button" class="btn" data-act="filled-go">' + icon('print') + esc(u('continueBtn')) + '</button></div></form></dialog>';
   }
 
   function weeksDialog() {
@@ -352,7 +362,7 @@
     document.title = u('pageTitle');
     app.innerHTML = topBar() + cover() + tabs() +
       '<main id="main">' + ideaSheet() + beforeSheet() + programmeSheet() + afterSheet() + '</main>' +
-      footer() + weeksDialog();
+      footer() + weeksDialog() + filledDialog();
     app.querySelectorAll('[data-k]').forEach(fillOne);
     updateProgramme(null);
     app.querySelectorAll('textarea').forEach(autosize);
@@ -488,6 +498,51 @@
     el.focus({ preventScroll: true });
   }
 
+  /* ---------- filled copy: the print layout (one A4 page per part) with this week's answers,
+     saved as PDF by the browser. Answers never leave the device. ---------- */
+  function hasEntries() {
+    var r = rec();
+    return !!r && Object.keys(r.v).some(function (k) { var v = r.v[k]; return k !== 'fu.n' && v != null && v !== '' && v !== false; });
+  }
+  function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  // A one-line field cannot wrap, so a long answer would be cut off on paper.
+  // For printing, each typed answer is shown as plain text that wraps, in the field's place.
+  function clearPrintText() {
+    app.querySelectorAll('.print-val').forEach(function (el) { el.remove(); });
+    app.querySelectorAll('.has-print-val').forEach(function (el) { el.classList.remove('has-print-val'); });
+  }
+  function preparePrint() {
+    app.querySelectorAll('textarea').forEach(autosize);
+    clearPrintText();
+    app.querySelectorAll('input[type="text"][data-k]').forEach(function (el) {
+      if (!el.value) return;
+      var s = document.createElement('span');
+      s.className = 'print-val' + (el.classList.contains('is-auto') ? ' is-auto' : '');
+      s.textContent = el.value;
+      el.classList.add('has-print-val');
+      el.parentNode.insertBefore(s, el.nextSibling);
+    });
+    var filled = hasEntries();
+    document.documentElement.classList.toggle('has-entries', filled);
+    app.querySelectorAll('.print-week').forEach(function (el) { el.textContent = weekLabel(store.current); });
+    // Browsers suggest the document title as the PDF's file name.
+    document.title = filled ? t(C.meta.title) + ' - ' + weekLabel(store.current) : u('pageTitle');
+  }
+  function openFilled() {
+    var d = document.getElementById('filled');
+    // Each «quoted» menu name keeps its own direction, so Arabic and English names do not get mixed up.
+    function p(s) { return '<p>' + esc(s).replace(/«([^»]+)»/g, '<bdi>«$1»</bdi>') + '</p>'; }
+    d.querySelector('[data-filled]').innerHTML =
+      p(hasEntries() ? fmt(u('filledWeek'), { date: dateLabel(parseDay(store.current)) }) : u('filledEmpty')) +
+      p(u(isIOS() ? 'filledIos' : 'filledHow'));   // iPhone and iPad have no "Save as PDF" printer
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  function printFilled() {
+    var d = document.getElementById('filled');
+    if (d.close) d.close(); else d.removeAttribute('open');
+    setTimeout(function () { preparePrint(); window.print(); }, 60);
+  }
+
   function setMenu(open) {
     var b = app.querySelector('[data-act="dl"]'), list = document.getElementById('dl-list');
     if (!b || !list) return;
@@ -588,9 +643,11 @@
     if (!b) return;
     var act = b.dataset.act;
     if (act === 'dl') setMenu(!menuOpen());
+    else if (act === 'filled') { setMenu(false); openFilled(); }
+    else if (act === 'filled-go') printFilled();
     else if (act === 'lang') switchLang();
     else if (act === 'share') share();
-    else if (act === 'print') window.print();
+    else if (act === 'print') { preparePrint(); window.print(); }
     else if (act === 'new-week') newWeek();
     else if (act === 'weeks') openWeeks();
     else if (act === 'open-week') { store.current = b.dataset.id; saveStore(); closeWeeks(); render(); goTo('before'); }
@@ -618,7 +675,8 @@
     if (e.key === 'Escape' && menuOpen()) { setMenu(false); app.querySelector('[data-act="dl"]').focus(); }
   });
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('beforeprint', function () { app.querySelectorAll('textarea').forEach(autosize); });
+  window.addEventListener('beforeprint', preparePrint);
+  window.addEventListener('afterprint', function () { document.title = u('pageTitle'); clearPrintText(); });
 
   render();
   if (location.hash && document.getElementById(location.hash.slice(1))) goTo(location.hash.slice(1));
