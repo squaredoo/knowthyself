@@ -12,9 +12,35 @@
     goals: "<svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 64 64\" fill=\"none\"><circle cx=\"32\" cy=\"32\" r=\"20\" fill=\"rgba(245,242,234,.9)\"></circle><circle cx=\"32\" cy=\"32\" r=\"12\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\"></circle><circle cx=\"32\" cy=\"32\" r=\"5\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\"></circle><path d=\"M40 24l18-18\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linecap=\"round\"></path><path d=\"M52 6h6v6\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
     marital: "<svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 64 64\" fill=\"none\"><path d=\"M12 16c0-2 2-4 4-4h16c3 0 6 2 6 5v35c-2-2-5-3-8-3H16c-2 0-4-2-4-4V16Z\" fill=\"rgba(245,242,234,.9)\"></path><path d=\"M52 16c0-2-2-4-4-4H32c-3 0-6 2-6 5v35c2-2 5-3 8-3h14c2 0 4-2 4-4V16Z\" fill=\"rgba(245,242,234,.9)\"></path><path d=\"M12 16c0-2 2-4 4-4h16c3 0 6 2 6 5v35c-2-2-5-3-8-3H16c-2 0-4-2-4-4V16Z\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><path d=\"M52 16c0-2-2-4-4-4H32c-3 0-6 2-6 5v35c2-2 5-3 8-3h14c2 0 4-2 4-4V16Z\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><path d=\"M32 12v40\" stroke=\"rgba(47,75,68,.55)\" stroke-width=\"2\"></path></svg>",
     afterlife: "<svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 64 64\" fill=\"none\"><path d=\"M44 12c-2 1-4 3-6 6-6 10-3 23 7 29 2 1 4 2 6 2-5 6-13 10-22 8C20 55 10 43 12 29c2-12 12-20 24-20 3 0 6 1 8 3Z\" fill=\"rgba(245,242,234,.9)\"></path><path d=\"M44 12c-2 1-4 3-6 6-6 10-3 23 7 29 2 1 4 2 6 2-5 6-13 10-22 8C20 55 10 43 12 29c2-12 12-20 24-20 3 0 6 1 8 3Z\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path></svg>",
-    waseya: "<svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 64 64\" fill=\"none\" aria-hidden=\"true\"><path d=\"M18 10h22l10 10v30c0 4-3 7-7 7H18c-4 0-7-3-7-7V17c0-4 3-7 7-7Z\" fill=\"rgba(245,242,234,.9)\"></path><path d=\"M40 10v12c0 2 2 4 4 4h12\" fill=\"rgba(245,242,234,.9)\"></path><path d=\"M18 10h22l10 10v30c0 4-3 7-7 7H18c-4 0-7-3-7-7V17c0-4 3-7 7-7Z\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><path d=\"M40 10v12c0 2 2 4 4 4h12\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><path d=\"M20 28h20\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linecap=\"round\"></path><path d=\"M20 36h26\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linecap=\"round\"></path><path d=\"M20 44h18\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linecap=\"round\"></path><path d=\"M46 44c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z\" fill=\"rgba(245,242,234,.9)\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\"></path><path d=\"M35 50l-2 8 6-4 6 4-2-8\" fill=\"rgba(245,242,234,.9)\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path></svg>"
+    waseya: "<svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 64 64\" fill=\"none\" aria-hidden=\"true\"><path d=\"M18 10h22l10 10v30c0 4-3 7-7 7H18c-4 0-7-3-7-7V17c0-4 3-7 7-7Z\" fill=\"rgba(245,242,234,.9)\"></path><path d=\"M40 10v12c0 2 2 4 4 4h12\" fill=\"rgba(245,242,234,.9)\"></path><path d=\"M18 10h22l10 10v30c0 4-3 7-7 7H18c-4 0-7-3-7-7V17c0-4 3-7 7-7Z\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><path d=\"M40 10v12c0 2 2 4 4 4h12\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><path d=\"M20 28h20\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linecap=\"round\"></path><path d=\"M20 36h26\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linecap=\"round\"></path><path d=\"M20 44h18\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linecap=\"round\"></path><path d=\"M46 44c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z\" fill=\"rgba(245,242,234,.9)\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\"></path><path d=\"M35 50l-2 8 6-4 6 4-2-8\" fill=\"rgba(245,242,234,.9)\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path></svg>",
+    mawadda: "<svg aria-hidden=\"true\" class=\"icon\" viewBox=\"0 0 64 64\" fill=\"none\"><path d=\"M10 30 32 12l22 18v22c0 3-2 5-5 5H15c-3 0-5-2-5-5V30Z\" fill=\"rgba(245,242,234,.9)\"></path><path d=\"M10 30 32 12l22 18v22c0 3-2 5-5 5H15c-3 0-5-2-5-5V30Z\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><path d=\"M32 49s-10-6-10-13c0-4 3-6.5 5.8-6.5 2 0 3.4 1.2 4.2 2.8.8-1.6 2.2-2.8 4.2-2.8 2.8 0 5.8 2.5 5.8 6.5 0 7-10 13-10 13Z\" stroke=\"rgba(47,75,68,.85)\" stroke-width=\"3\" stroke-linejoin=\"round\"></path></svg>"
   };
-  var ORDER = ['husband', 'father', 'wife', 'mother', 'taghaaful', 'major', 'goals', 'marital', 'afterlife', 'waseya'];
+  var ORDER = ['husband', 'father', 'wife', 'mother', 'taghaaful', 'major', 'goals', 'marital', 'afterlife', 'waseya', 'mawadda'];
+
+  // Tiles with more than one way in (use it on the site, download it, ...).
+  // Each action's label is cards.<key>.actions.<action key> in /content/home/<lang>.js.
+  // To add an option, add a line here and its label in the three language files.
+  var ACTIONS = {
+    mawadda: [
+      // The guide is in Arabic and English, so Danish visitors get the English version.
+      { key: 'open', href: function () { return '/mawadda?lang=' + (SQ.lang === 'ar' ? 'ar' : 'en'); }, primary: true },
+      { key: 'pdfAr', href: '/assets/files/mawadda-ar.pdf', download: 'مجلس المودة - دليل الاجتماع العائلي الأسبوعي.pdf' },
+      { key: 'pdfEn', href: '/assets/files/mawadda-en.pdf', download: 'Majlis al-Mawadda - Weekly Family Gathering Guide.pdf' }
+    ]
+  };
+  var WIDE = { mawadda: true };   // spans the full width of the grid
+  var DOWNLOAD_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+
+  // The buttons of a tile with ACTIONS get their own row, so on a phone they can use the full width of the tile.
+  function cardButtons(k, card) {
+    if (!ACTIONS[k]) return '<a class="btn" href="/' + k + '">' + card.cta + '</a>';
+    return '</div><div class="card-actions">' + ACTIONS[k].map(function (a) {
+      var href = typeof a.href === 'function' ? a.href() : a.href;
+      return '<a class="btn' + (a.primary ? ' primary' : '') + '" href="' + href + '"' +
+        (a.download ? ' download="' + SQ.esc(a.download) + '"' : '') + '>' +
+        (a.download ? DOWNLOAD_ICON : '') + card.actions[a.key] + '</a>';
+    }).join('') + '</div>';
+  }
 
   function render() {
     var c = SQ.content('home');
@@ -28,8 +54,8 @@
     ORDER.forEach(function (k) {
       var card = c.cards[k];
       if (!card) return;
-      h += '<article class="home-card"><div class="avatar">' + ICONS[k] + '</div><div><h2>' + card.title + '</h2><p>' + card.desc + '</p>' +
-        '<a class="btn" href="/' + k + '">' + card.cta + '</a></div></article>';
+      h += '<article class="home-card' + (WIDE[k] ? ' wide' : '') + (ACTIONS[k] ? ' has-actions' : '') + '"><div class="avatar">' + ICONS[k] + '</div><div><h2>' + card.title + '</h2><p>' + card.desc + '</p>' +
+        cardButtons(k, card) + '</div></article>';
     });
     h += '</div>';
     h += '<section class="closing"><div class="closing-line"></div>' + SQ.quote(c.closing, 'verse') +

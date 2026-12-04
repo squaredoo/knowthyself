@@ -358,6 +358,13 @@ html[data-theme="light"] .tools .menu{background:var(--surface)}
 .home-card h2{text-align:start;font-size:clamp(20px,2.6vw,26px);margin:0}
 .home-card p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7}
 .home-card .btn{margin-top:12px;width:min(260px,100%)}
+.home-card.wide{grid-column:1/-1}
+/* A tile with several buttons (home.js ACTIONS): the buttons sit in a row of their own under the text */
+.home-card.has-actions{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
+.home-card.has-actions .avatar{grid-row:1/3}
+.card-actions{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.home-card .card-actions .btn{margin-top:0;width:auto;text-align:center}
+.card-actions .btn svg{width:18px;height:18px;flex:none}
 .avatar{
   flex:0 0 auto;width:84px;height:84px;border-radius:18px;display:grid;place-items:center;
   background:rgba(209,179,106,.10);border:1px solid rgba(209,179,106,.35);
@@ -440,7 +447,10 @@ details[open] summary{margin-bottom:8px}
   .home-card{align-items:flex-start;gap:12px;padding:16px 14px}
   .avatar{width:58px;height:58px;border-radius:14px}
   .avatar svg{width:34px;height:34px}
-  .home-card .btn{width:100%}
+  .home-card .btn,.home-card .card-actions .btn{width:100%}
+  .home-card.has-actions{column-gap:12px;align-items:start}
+  .home-card.has-actions .avatar{grid-row:auto}
+  .card-actions{grid-column:1/-1}
 }
 .axis-res .row span:last-child,.pillars b,.tip h4 span,.score-ring .pct{white-space:nowrap}
 

@@ -17,7 +17,8 @@ SQ.register('home', 'en', {
     goals: { title: 'Goals in Life', desc: 'Assess how clear your goals and plans are, and find out what needs sorting out in the years ahead.', cta: 'Start the assessment' },
     marital: { title: 'Are You Ready for Marriage?', desc: 'For those about to marry: an assessment of the basics of married life.', cta: 'Start the assessment' },
     afterlife: { title: 'Are You Ready to Depart?', desc: 'Assess your spiritual and practical readiness, and find simple steps to strengthen your relationship with Allah.', cta: 'Start the assessment' },
-    waseya: { title: 'Interactive Islamic Will', desc: 'A simple template for preparing a will according to Twelver Shia (Ja‘fari) jurisprudence, covering debts, rights and the one-third bequest.', cta: 'Start preparing the will' }
+    waseya: { title: 'Interactive Islamic Will', desc: 'A simple template for preparing a will according to Twelver Shia (Ja‘fari) jurisprudence, covering debts, rights and the one-third bequest.', cta: 'Start preparing the will' },
+    mawadda: { title: 'Majlis al-Mawadda: The Weekly Family Gathering', desc: 'A practical guide for parents to run a weekly gathering at home, with the idea behind it, the programme, and worksheets for before and after. Use it here on the website, or download it to print.', actions: { open: 'Use the guide on the website', pdfAr: 'Download PDF (Arabic)', pdfEn: 'Download PDF (English)' } }
   },
   closing: { ar: 'يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللهَ وَلْتَنْظُرْ نَفْسٌ مَا قَدَّمَتْ لِغَدٍ', meaning: '“O you who believe, be mindful of Allah, and let every soul look to what it has sent ahead for tomorrow.”', src: 'Surah al-Hashr, verse 18' },
   dua: 'اللهم صلّ على محمد وآل محمد<br>وعجّل فرجهم والعن أعداءهم',
