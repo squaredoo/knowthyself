@@ -358,6 +358,7 @@ html[data-theme="light"] .tools .menu{background:var(--surface)}
 .home-card h2{text-align:start;font-size:clamp(20px,2.6vw,26px);margin:0}
 .home-card p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7}
 .home-card .btn{margin-top:12px;width:min(260px,100%)}
+.home-card.wide{grid-column:1/-1}
 .avatar{
   flex:0 0 auto;width:84px;height:84px;border-radius:18px;display:grid;place-items:center;
   background:rgba(209,179,106,.10);border:1px solid rgba(209,179,106,.35);
