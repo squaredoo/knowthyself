@@ -22,6 +22,22 @@ content/home/…, content/waseya/…   Homepage and will text
 vercel.json                Clean URLs, redirects from old addresses, security headers
 ```
 
+## Majlis al-Mawadda (/mawadda)
+
+A separate bilingual (Arabic / English) guide to the weekly family gathering, with its own look taken from the approved print PDFs. It does not use `site.css` or `core.js`.
+
+```
+mawadda.html               Page shell (meta tags, scripts)
+content/mawadda/content.js All guide text, page data and colours (the delivered content.json, unchanged)
+content/mawadda/ui.js      Buttons, tabs and messages in ar / en, and the short purposes used in the tables
+assets/js/mawadda.js       Renders the guide, saves the worksheets per week, works out the programme times
+assets/css/mawadda.css     Screen, phone and A4 print styles
+assets/img/mawadda/        Cover photo and the social-media preview (og.jpg)
+assets/files/mawadda-*.pdf The printable guide in Arabic and English
+```
+
+Worksheet answers are kept in local storage on the device (`mawadda.v1`), one record per week. `?lang=en` opens the English version.
+
 ## Editing text
 
 Open the language file and change the text. For example, question 3 of the husband quiz is `questions[2]` in `content/husband/ar.js`, `en.js` and `da.js`. Keep the three files in the same order.
