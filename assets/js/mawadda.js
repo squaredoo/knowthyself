@@ -517,7 +517,7 @@
     app.querySelectorAll('input[type="text"][data-k]').forEach(function (el) {
       if (!el.value) return;
       var s = document.createElement('span');
-      s.className = 'print-val' + (el.classList.contains('is-auto') ? ' is-auto' : '');
+      s.className = 'print-val';
       s.textContent = el.value;
       el.classList.add('has-print-val');
       el.parentNode.insertBefore(s, el.nextSibling);

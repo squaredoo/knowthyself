@@ -316,7 +316,6 @@ dialog.weeks::backdrop{background:rgba(31,40,38,.45)}
   .has-print-val{display:none!important}
   .print-val{display:block;width:100%;min-height:8mm;padding:1mm 1px;border-bottom:1.5px solid var(--taupe);line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}
   .tbl .print-val{min-height:0;padding:0;border:0;text-align:center}
-  .print-val.is-auto{color:var(--ink-muted)}
   html.has-entries .print-week{display:block;position:absolute;top:4.5mm;inset-inline-end:15mm;margin:0;font-family:var(--f-label);font-size:8.5pt;line-height:1.2;color:var(--ink-muted)}
   .pnum{display:grid;place-items:center;width:10mm;height:10mm;margin:auto auto 0;border:1.5px solid var(--ink-strong);border-radius:50%;background:var(--lavender);font-family:var(--f-label);font-size:9.5pt;font-weight:700;color:var(--ink-strong)}
 
