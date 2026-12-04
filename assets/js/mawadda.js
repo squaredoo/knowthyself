@@ -334,7 +334,7 @@
 
   function footer() {
     return '<footer class="foot"><h2 class="foot-title">' + esc(u('printable')) + '</h2><div class="dl">' + pdfLinks('btn') + '</div>' +
-      '<p class="privacy">' + esc(u('savedHere')) + '</p><p class="foot-links"><a href="/">' + esc(u('portal')) + '</a></p></footer>';
+      '<p class="privacy">' + esc(u('savedHere')) + '</p><p class="foot-links"><a href="/"><img src="/assets/img/logo.svg" alt="" width="26" height="26">' + esc(u('portal')) + '</a></p></footer>';
   }
 
   function weeksDialog() {
