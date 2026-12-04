@@ -309,6 +309,9 @@ dialog.weeks::backdrop{background:rgba(31,40,38,.45)}
   body{font-size:11.5pt;line-height:1.45}
   html[lang="ar"] body{font-size:12.5pt;line-height:1.6}
   .topbar,.tabs,.weekbar,.foot,.sessionbar,.add-row,.c-x,.toast,dialog{display:none!important}
+  /* Only the guide goes on paper: not floating buttons that a host or browser adds to the page,
+     such as the Vercel toolbar on preview links (it showed up in a filled copy). */
+  body>:not(#app),vercel-live-feedback{display:none!important}
   main{max-width:none;padding:0}
   .cover,.sheet{display:flex;flex-direction:column;width:210mm;min-height:296.5mm;margin:0;padding:12mm 15mm 9mm;border:0;break-after:page}
   .sheet:last-child{break-after:auto}
