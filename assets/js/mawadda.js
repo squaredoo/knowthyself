@@ -8,7 +8,7 @@
 
   var C = window.MAWADDA_CONTENT;
   var UI = window.MAWADDA_UI;
-  var PAGE_URL = 'https://knowthy.vercel.app/mawadda';
+  var SITE = 'https://knowthy.vercel.app';
   var STORE_KEY = 'mawadda.v1';
   var LANG_KEY = 'mawadda.lang';
   var SECTIONS = ['idea', 'before', 'programme', 'after'];
@@ -26,18 +26,23 @@
 
   /* ---------- helpers ---------- */
 
+  function saved(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  // ?lang= in a link, then the English address (/en/mawadda), then the last choice here, then the portal's language.
   function pickLang() {
     var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'ar' || q === 'en') {
-      try { localStorage.setItem(LANG_KEY, q); } catch (e) { /* storage blocked */ }   // ?lang is taken out of the address after loading
+    if (q !== 'ar' && q !== 'en') q = /^\/en(\/|$)/.test(location.pathname) ? 'en' : null;
+    if (q) {
+      try { localStorage.setItem(LANG_KEY, q); } catch (e) { /* storage blocked */ }
       return q;
     }
-    try {
-      var s = localStorage.getItem(LANG_KEY);
-      if (s === 'ar' || s === 'en') return s;
-    } catch (e) { /* storage blocked */ }
+    var own = saved(LANG_KEY), portal = saved('sq_lang');
+    if (own === 'ar' || own === 'en') return own;
+    if (portal) return portal === 'ar' ? 'ar' : 'en';   // the guide has no Danish version
     return C.meta.defaultLanguage || 'ar';
   }
+  function ownPath() { return lang === 'en' ? '/en/mawadda' : '/mawadda'; }
+  // The portal opens in its own saved language; someone who came straight to the English guide has none yet.
+  function portalHref() { return lang === 'en' && !saved('sq_lang') ? '/en' : '/'; }
   function t(o) { return o == null ? '' : (typeof o === 'string' ? o : o[lang]); }
   function u(k) { return UI[lang][k]; }
   function fmt(s, vars) { return s.replace(/\{(\w+)\}/g, function (_, k) { return vars[k]; }); }
@@ -96,7 +101,16 @@
   }
   function rec() { return store.weeks[store.current]; }
   function getV(k) { var r = rec(); return r ? r.v[k] : undefined; }
+  // The guide may be open in another tab: take in what was saved there before changing anything,
+  // so the tabs add to each other. Each tab stays on the week it has open.
+  function takeInOtherTabs() {
+    if (!canSave) return;   // the answers are only in this tab's memory
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { s = null; }
+    if (s && s.weeks && typeof s.weeks === 'object') store.weeks = s.weeks;
+  }
   function setV(k, val) {
+    takeInOtherTabs();
     var r = rec();
     if (!r) r = store.weeks[store.current] = { v: {} };
     if (val === undefined) delete r.v[k]; else r.v[k] = val;
@@ -176,7 +190,7 @@
 
   function topBar() {
     return '<header class="topbar">' +
-      '<a class="home" href="/"><img src="/assets/img/logo.svg" alt="" width="30" height="30"><span class="t">' + esc(u('portal')) + '</span></a>' +
+      '<a class="home" href="' + portalHref() + '" aria-label="' + esc(u('portal')) + '"><img src="/assets/img/logo.svg" alt="" width="30" height="30"><span class="t">' + esc(u('portal')) + '</span></a>' +
       '<div class="actions">' +
       '<button type="button" class="btn ghost" data-act="lang" lang="' + (lang === 'ar' ? 'en' : 'ar') + '">' + esc(u('switchTo')) + '</button>' +
       '<div class="dl-menu"><button type="button" class="btn ghost" data-act="dl" aria-label="' + esc(u('download')) + '" aria-expanded="false" aria-controls="dl-list">' +
@@ -338,7 +352,7 @@
   function footer() {
     return '<footer class="foot"><h2 class="foot-title">' + esc(u('printable')) + '</h2><div class="dl">' + pdfLinks('btn') +
       '<button type="button" class="btn" data-act="filled">' + icon('pen') + esc(u('filled')) + '</button></div>' +
-      '<p class="privacy">' + esc(u('savedHere')) + '</p><p class="foot-links"><a href="/"><img src="/assets/img/logo.svg" alt="" width="26" height="26">' + esc(u('portal')) + '</a></p></footer>';
+      '<p class="privacy">' + esc(u('savedHere')) + '</p><p class="foot-links"><a href="' + portalHref() + '"><img src="/assets/img/logo.svg" alt="" width="26" height="26">' + esc(u('portal')) + '</a></p></footer>';
   }
 
   function filledDialog() {
@@ -452,6 +466,7 @@
 
   function newWeek() {
     if (!window.confirm(u('newWeekConfirm'))) return;
+    takeInOtherTabs();
     var ids = Object.keys(store.weeks).concat(store.current).sort();
     var next = parseDay(ids[ids.length - 1]);
     next.setDate(next.getDate() + 7);
@@ -464,6 +479,7 @@
   }
 
   function openWeeks() {
+    takeInOtherTabs();
     renderWeeks();
     var d = document.getElementById('weeks');
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
@@ -560,8 +576,7 @@
     }
     lang = lang === 'ar' ? 'en' : 'ar';
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked */ }
-    var url = new URL(location.href);
-    if (url.searchParams.has('lang')) { url.searchParams.set('lang', lang); history.replaceState(null, '', url); }
+    plainAddress();
     render();
     if (el) {
       var n = document.getElementById(anchor), nr = n.getBoundingClientRect();
@@ -569,8 +584,17 @@
     }
   }
 
+  // Keeps the address plain (/mawadda or /en/mawadda): ?lang has been read and saved, and #section has been scrolled to.
+  function plainAddress() {
+    var params = new URLSearchParams(location.search);
+    params.delete('lang');
+    var rest = params.toString(), canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.href = SITE + ownPath();   // some browsers share this one
+    try { history.replaceState(null, '', ownPath() + (rest ? '?' + rest : '')); } catch (e) { /* not allowed */ }
+  }
+
   function share() {
-    var url = PAGE_URL + (lang === 'en' ? '?lang=en' : '');
+    var url = SITE + ownPath();
     if (navigator.share) {
       navigator.share({ title: t(C.meta.title) + ' | ' + t(C.meta.subtitle), text: t(C.meta.tagline), url: url }).catch(function () { /* cancelled */ });
       return;
@@ -651,9 +675,9 @@
     else if (act === 'print') { preparePrint(); window.print(); }
     else if (act === 'new-week') newWeek();
     else if (act === 'weeks') openWeeks();
-    else if (act === 'open-week') { store.current = b.dataset.id; saveStore(); closeWeeks(); render(); goTo('before'); }
+    else if (act === 'open-week') { takeInOtherTabs(); store.current = b.dataset.id; saveStore(); closeWeeks(); render(); goTo('before'); }
     else if (act === 'del-week') {
-      if (window.confirm(u('removeConfirm'))) { delete store.weeks[b.dataset.id]; saveStore(); renderWeeks(); }
+      if (window.confirm(u('removeConfirm'))) { takeInOtherTabs(); delete store.weeks[b.dataset.id]; saveStore(); renderWeeks(); }
     } else if (act === 'add-row') {
       setV('fu.n', fuCount() + 1);
       app.querySelector('[data-fu]').innerHTML = fuRows();
@@ -675,17 +699,26 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menuOpen()) { setMenu(false); app.querySelector('[data-act="dl"]').focus(); }
   });
+  // Answers typed in another tab appear here too, except in the field being edited.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== STORE_KEY) return;
+    takeInOtherTabs();
+    var active = document.activeElement, body = app.querySelector('[data-fu]');
+    if (body.rows.length !== fuCount()) {
+      var id = body.contains(active) ? active.id : null;
+      body.innerHTML = fuRows();
+      if (id && document.getElementById(id)) { active = document.getElementById(id); fillOne(active); active.focus({ preventScroll: true }); }
+    }
+    app.querySelectorAll('[data-k]').forEach(function (el) { if (el !== active) fillOne(el); });
+    updateProgramme(active);
+    app.querySelectorAll('textarea').forEach(autosize);
+    if (document.getElementById('weeks').open) renderWeeks();
+  });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('beforeprint', preparePrint);
   window.addEventListener('afterprint', function () { document.title = u('pageTitle'); clearPrintText(); });
 
   render();
   if (location.hash && document.getElementById(location.hash.slice(1))) goTo(location.hash.slice(1));
-  // Keep the address plain (/mawadda): ?lang has been read and saved, and #section has been scrolled to.
-  var params = new URLSearchParams(location.search);
-  if (params.has('lang') || location.hash) {
-    params.delete('lang');
-    var rest = params.toString();
-    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '')); } catch (e) { /* not allowed */ }
-  }
+  plainAddress();
 })();

@@ -18,7 +18,7 @@
   var ORDER = ['husband', 'father', 'wife', 'mother', 'taghaaful', 'major', 'goals', 'marital', 'afterlife', 'waseya', 'mawadda'];
 
   // Where a tile links somewhere other than /<key>. The guide has no Danish version, so Danish visitors get the English one.
-  var HREF = { mawadda: function () { return '/mawadda?lang=' + (SQ.lang === 'ar' ? 'ar' : 'en'); } };
+  var HREF = { mawadda: function () { return SQ.lang === 'ar' ? '/mawadda?lang=ar' : '/en/mawadda'; } };
   var WIDE = { mawadda: true };   // spans the full width of the grid
 
   function render() {
@@ -34,7 +34,7 @@
       var card = c.cards[k];
       if (!card) return;
       h += '<article class="home-card' + (WIDE[k] ? ' wide' : '') + '"><div class="avatar">' + ICONS[k] + '</div><div><h2>' + card.title + '</h2><p>' + card.desc + '</p>' +
-        '<a class="btn" href="' + (HREF[k] ? HREF[k]() : '/' + k) + '">' + card.cta + '</a></div></article>';
+        '<a class="btn" href="' + (HREF[k] ? HREF[k]() : SQ.path('/' + k)) + '">' + card.cta + '</a></div></article>';
     });
     h += '</div>';
     h += '<section class="closing"><div class="closing-line"></div>' + SQ.quote(c.closing, 'verse') +

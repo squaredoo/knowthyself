@@ -1,15 +1,176 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://knowthy.vercel.app/</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://knowthy.vercel.app/husband</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/father</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/wife</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/mother</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/taghaaful</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/major</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/goals</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/marital</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/afterlife</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/waseya</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://knowthy.vercel.app/mawadda</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://knowthy.vercel.app/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/husband</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/husband"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/husband"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/husband"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/husband</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/husband"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/husband"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/husband"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/husband</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/husband"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/husband"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/husband"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/father</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/father"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/father"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/father"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/father</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/father"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/father"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/father"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/father</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/father"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/father"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/father"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/wife</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/wife"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/wife"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/wife"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/wife</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/wife"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/wife"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/wife"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/wife</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/wife"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/wife"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/wife"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/mother</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/mother"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/mother"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/mother"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/mother</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/mother"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/mother"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/mother"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/mother</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/mother"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/mother"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/mother"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/taghaaful</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/taghaaful"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/taghaaful"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/taghaaful"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/taghaaful</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/taghaaful"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/taghaaful"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/taghaaful"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/taghaaful</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/taghaaful"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/taghaaful"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/taghaaful"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/major</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/major"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/major"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/major"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/major</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/major"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/major"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/major"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/major</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/major"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/major"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/major"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/goals</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/goals"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/goals"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/goals"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/goals</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/goals"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/goals"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/goals"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/goals</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/goals"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/goals"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/goals"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/marital</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/marital"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/marital"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/marital"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/marital</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/marital"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/marital"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/marital"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/marital</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/marital"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/marital"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/marital"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/afterlife</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/afterlife"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/afterlife"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/afterlife"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/afterlife</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/afterlife"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/afterlife"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/afterlife"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/afterlife</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/afterlife"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/afterlife"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/afterlife"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/waseya</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/waseya"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/waseya"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/waseya"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/waseya</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/waseya"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/waseya"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/waseya"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/da/waseya</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/waseya"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/waseya"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://knowthy.vercel.app/da/waseya"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/mawadda</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/mawadda"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/mawadda"/>
+  </url>
+  <url><loc>https://knowthy.vercel.app/en/mawadda</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knowthy.vercel.app/mawadda"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knowthy.vercel.app/en/mawadda"/>
+  </url>
 </urlset>

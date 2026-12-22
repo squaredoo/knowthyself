@@ -1,8 +1,9 @@
 /* ==========================================================================
    Know Thyself core – shared by every page.
    - Content registry: SQ.register(key, lang, data)
-   - Language: Arabic (default), English, Danish. Remembered across pages,
-     and can be forced with ?lang=da in a link.
+   - Language: Arabic (default), English, Danish. Remembered across pages.
+     Each has its own address (/husband, /en/husband, /da/husband), so search
+     engines and link previews get the right one. ?lang=da in a link also works.
    - Theme: dark (default) / light, remembered.
    - Helpers: top bar, toast, clipboard, rich-content renderer for
      paragraphs, lists and Quran/hadith quotes.
@@ -46,12 +47,34 @@
   SQ.langInfo = function () { return langInfo(SQ.lang) || SQ.LANGS[0]; };
 
   (function initialLang() {
-    var fromUrl = null;
-    try { fromUrl = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-    if (fromUrl && langInfo(fromUrl)) { SQ.store.set('sq_lang', fromUrl); SQ.lang = fromUrl; return; }
+    var asked = null;
+    try { asked = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (!langInfo(asked)) asked = location.pathname.split('/')[1];   // "en" in /en/husband
+    if (langInfo(asked)) { SQ.store.set('sq_lang', asked); SQ.lang = asked; return; }
     var saved = SQ.store.get('sq_lang');
     SQ.lang = saved && langInfo(saved) ? saved : 'ar';
   })();
+
+  /** Address of a page in the current language: SQ.path('/husband') → "/en/husband". */
+  SQ.path = function (p) { return SQ.lang === 'ar' ? p : '/' + SQ.lang + (p === '/' ? '' : p); };
+
+  /** This page's link in the current language, from its hreflang links (none on the 404 page). */
+  function ownLink() { return document.querySelector('link[rel="alternate"][hreflang="' + SQ.lang + '"]'); }
+  function ownPath() { var l = ownLink(); return l ? new URL(l.href).pathname : null; }
+  /** Keeps the address bar, and the canonical link some browsers share, on the language that is shown. */
+  function syncAddress() {
+    try {
+      var p = ownPath(), u = new URL(location.href), canon = document.querySelector('link[rel="canonical"]');
+      if (!p) return;
+      if (canon) canon.href = ownLink().href;
+      if (u.pathname === p && !u.searchParams.has('lang')) return;
+      u.pathname = p;
+      u.searchParams.delete('lang');
+      history.replaceState(history.state, '', u.toString());
+    } catch (e) {}
+  }
+  syncAddress();
+  window.addEventListener('popstate', syncAddress);
 
   function applyDocLang() {
     var info = SQ.langInfo();
@@ -64,17 +87,17 @@
     if (!langInfo(code) || code === SQ.lang) return;
     SQ.lang = code;
     SQ.store.set('sq_lang', code);
-    try {
-      var u = new URL(location.href);
-      if (u.searchParams.has('lang')) { u.searchParams.set('lang', code); history.replaceState(history.state, '', u.toString()); }
-    } catch (e) {}
+    syncAddress();
     applyDocLang();
     updateSwitcher();
     document.dispatchEvent(new CustomEvent('sq:lang', { detail: { lang: code } }));
   };
 
   /** Link to this page that opens in the language it was shared in. */
-  SQ.shareUrl = function () { return location.origin + location.pathname + '?lang=' + SQ.lang; };
+  SQ.shareUrl = function () {
+    // The plain address opens in the visitor's own saved language, so Arabic is asked for by name.
+    return location.origin + (ownPath() || location.pathname) + (SQ.lang === 'ar' ? '?lang=ar' : '');
+  };
 
   /** UI string lookup: SQ.t('next'), SQ.t('stepOf', 2, 6). Falls back to Arabic. */
   SQ.t = function (k) {
@@ -208,7 +231,7 @@
     var brand = document.querySelector('.brand span');
     if (brand) brand.textContent = SQ.t('siteName');
     var brandLink = document.querySelector('.brand');
-    if (brandLink) brandLink.setAttribute('aria-label', SQ.t('home'));
+    if (brandLink) { brandLink.setAttribute('aria-label', SQ.t('home')); brandLink.setAttribute('href', SQ.path('/')); }
     var sw = document.querySelector('.lang-switch');
     if (sw) sw.setAttribute('aria-label', SQ.t('language'));
     applyTheme();
@@ -246,9 +269,21 @@
 
   /* ---------- analytics (page views only, never answers; only after consent) ---------- */
   var gaLoaded = false;
+  /** Stops statistics at once and removes their cookies (consent refused or withdrawn). */
+  function stopAnalytics() {
+    window['ga-disable-' + SQ.GA_ID] = true;   // Google's own off switch, for when the script is already running
+    var parts = location.hostname.split('.'), gone = '=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^_(ga|gid|gat)/.test(name)) return;
+      document.cookie = name + gone;
+      for (var i = 0; i < parts.length - 1; i++) document.cookie = name + gone + ';domain=.' + parts.slice(i).join('.');
+    });
+  }
   SQ.analytics = function () {
+    if (SQ.store.get('sq_consent') !== 'yes') { stopAnalytics(); return; }
+    window['ga-disable-' + SQ.GA_ID] = false;
     if (gaLoaded || !SQ.GA_ID || /^(localhost|127\.)/.test(location.hostname)) return;
-    if (SQ.store.get('sq_consent') !== 'yes') return;
     gaLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
