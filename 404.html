@@ -39,7 +39,7 @@
     function render() {
       SQ.setMeta(SQ.t('notFoundTitle') + ' | ' + SQ.t('siteName'));
       document.getElementById('app').innerHTML = '<div class="panel center"><div class="big-icon">🧭</div><h1>' + SQ.esc(SQ.t('notFoundTitle')) + '</h1>' +
-        '<p class="muted">' + SQ.esc(SQ.t('notFoundText')) + '</p><div class="btn-row"><a class="btn primary" href="/">' + SQ.esc(SQ.t('backHome')) + '</a></div></div>';
+        '<p class="muted">' + SQ.esc(SQ.t('notFoundText')) + '</p><div class="btn-row"><a class="btn primary" href="' + SQ.path('/') + '">' + SQ.esc(SQ.t('backHome')) + '</a></div></div>';
     }
     render();
     document.addEventListener('sq:lang', render);

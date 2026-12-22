@@ -14,7 +14,8 @@
     { "source": "/marital-culture", "destination": "/marital", "permanent": true },
     { "source": "/husband_old", "destination": "/husband", "permanent": true },
     { "source": "/wife_old", "destination": "/wife", "permanent": true },
-    { "source": "/index", "destination": "/", "permanent": true }
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/da/mawadda", "destination": "/en/mawadda", "permanent": false }
   ],
   "headers": [
     {

@@ -4,6 +4,7 @@
 window.MAWADDA_UI = {
   ar: {
     pageTitle: 'مجلس المودّة | دليل الاجتماع العائلي الأسبوعي',
+    pageDesc: 'دليلٌ عمليّ للوالدين لتنظيم الجلسة الأسبوعية في البيت: فكرة المجلس، وأوراق عمل قبل الجلسة وبعدها، وبرنامج في ١٣٥ دقيقة. بالعربية والإنجليزية.',   // for search results
     switchTo: 'English',
     coverAlt: 'أسرة في مجلس البيت: الأب والأم وثلاثة أبناء يتحدثون ويضحكون حول صينية الشاي.',
     share: 'مشاركة',
@@ -55,6 +56,7 @@ window.MAWADDA_UI = {
   },
   en: {
     pageTitle: 'Majlis al-Mawadda | A Guide to the Weekly Family Gathering',
+    pageDesc: 'A practical guide for parents to run a weekly gathering at home: the idea, worksheets for before and after, and a 135-minute programme. In English and Arabic.',
     switchTo: 'عربي',
     coverAlt: 'A family in the majlis at home: father, mother and three children talking and laughing around a tea tray.',
     share: 'Share',

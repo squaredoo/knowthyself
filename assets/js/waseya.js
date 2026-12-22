@@ -14,15 +14,43 @@
   function T() { return SQ.content('waseya'); }
   function lbl(id) { var f = T().fields[id] || {}; return f.label || id; }
   function ph(id) { var f = T().fields[id] || {}; return f.ph || ''; }
-  /** Amount as a number, never negative. Understands "90,000", "30.000,50" and "1,5" as well as plain numbers. */
-  function num(x) {
-    var s = String(x == null ? '' : x).replace(/\s/g, '');
-    var c = s.lastIndexOf(','), d = s.lastIndexOf('.');
-    if (c > -1 && d > -1) s = c > d ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');  // the last mark is the decimal one
-    else if (/^\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, '');                                  // 90,000
-    else s = s.replace(',', '.');                                                                   // 1,5
+  /**
+   * Reads an amount the way it was typed, as a number, or null when there is none.
+   * Understands Arabic digits, "90,000", "90 000", "1.234.567" and "90.000,50".
+   * One dot before three digits ("90.000") is ninety thousand in Danish, but ninety in
+   * Arabic and English, where dinars have three decimals. The box shows how the amount
+   * was read as soon as the visitor leaves it.
+   */
+  function parseAmount(x) {
+    var s = String(x == null ? '' : x)
+      .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x660; })
+      .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x6F0; })
+      .replace(/،/g, ',').replace(/٬/g, '');
+    var m = /([-−]\s*)?(\d(?:[\d.,٫]|\s(?=\d{3}(?!\d)))*)/.exec(s);
+    if (!m || m[1]) return null;
+    s = m[2].replace(/\s/g, '').replace(/[.,٫]+$/, '');
+    var c = s.split(',').length - 1, d = s.split('.').length - 1;
+    if (s.indexOf('٫') > -1) s = s.replace(/[.,]/g, '').replace('٫', '.');             // the Arabic decimal mark
+    else if (c && d) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');  // the last mark is the decimal one
+    else if (c > 1 || d > 1) s = s.replace(/[.,]/g, '');                                // 1.234.567
+    else if (/^[1-9]\d{0,2},\d{3}$/.test(s)) s = s.replace(',', '');                    // 90,000
+    else if (SQ.lang === 'da' && /^[1-9]\d{0,2}\.\d{3}$/.test(s)) s = s.replace('.', ''); // 90.000 in Danish
+    else s = s.replace(',', '.');                                                       // 1,5
     var v = parseFloat(s);
-    return isNaN(v) || v < 0 ? 0 : v;
+    return isNaN(v) ? null : v;
+  }
+  /** Amounts are kept as plain numbers ("90000.5"), so they mean the same in every language. */
+  function plain(x) { var v = parseAmount(x); return v === null ? '' : String(v); }
+  function num(x) { return Number(x) || 0; }
+  /** A kept amount while its box is being edited: no thousands marks, so changing a digit can't change its meaning. */
+  function amountEdit(v) {
+    if (v == null || v === '') return '';
+    return SQ.lang === 'da' ? String(Math.round(num(v) * 100) / 100).replace('.', ',') : String(v);
+  }
+  /** A kept amount, written the way the current language writes it. */
+  function amountText(v) {
+    if (v == null || v === '') return '';
+    try { return num(v).toLocaleString(SQ.langInfo().locale, { maximumFractionDigits: SQ.lang === 'da' ? 2 : 3 }); } catch (e) { return String(v); }
   }
   function money(n) {
     try { return n.toLocaleString(SQ.langInfo().locale, { maximumFractionDigits: 2 }); } catch (e) { return n.toFixed(2); }
@@ -45,8 +73,11 @@
       h += '<textarea id="' + id + '" data-f="' + id + '"' + (type === 'shahada' ? ' rows="10" dir="auto" class="bidi-lines"' : ' rows="3"') + ' placeholder="' + esc(ph(id)) + '">' + esc(v) + '</textarea>';
     } else if (type === 'readonly') {
       h += '<input type="text" id="' + id + '" readonly value="' + esc(v) + '">';
+    } else if (type === 'number') {
+      // A text box: number boxes drop Arabic digits and read the Danish "90.000" as 90.
+      h += '<input type="text" inputmode="decimal" autocomplete="off" id="' + id + '" data-f="' + id + '" data-amount value="' + esc(amountText(v)) + '" placeholder="' + esc(ph(id)) + '">';
     } else {
-      h += '<input type="' + type + '" id="' + id + '" data-f="' + id + '"' + (type === 'number' ? ' inputmode="decimal" min="0" step="any"' : '') +
+      h += '<input type="' + type + '" id="' + id + '" data-f="' + id + '"' +
         (type === 'email' || type === 'tel' ? ' dir="ltr"' : '') + ' value="' + esc(v) + '" placeholder="' + esc(ph(id)) + '">';
     }
     var hint = (T().fields[id] || {}).hint;
@@ -65,8 +96,8 @@
       h += '<tr>' + cols.map(function (c, ci) {
         var lab = esc(tt.cols[ci]);
         if (c === 'notes') return '<td><textarea rows="2" aria-label="' + lab + '" data-t="' + name + '" data-r="' + i + '" data-c="' + c + '">' + esc(r[c] || '') + '</textarea></td>';
-        return '<td><input aria-label="' + lab + '" type="' + (c === 'amount' ? 'number' : 'text') + '"' + (c === 'amount' ? ' inputmode="decimal" min="0" step="any" placeholder="0"' : '') +
-          ' data-t="' + name + '" data-r="' + i + '" data-c="' + c + '" value="' + esc(r[c] || '') + '"></td>';
+        return '<td><input aria-label="' + lab + '" type="text"' + (c === 'amount' ? ' inputmode="decimal" autocomplete="off" data-amount placeholder="0"' : '') +
+          ' data-t="' + name + '" data-r="' + i + '" data-c="' + c + '" value="' + esc(c === 'amount' ? amountText(r[c]) : r[c] || '') + '"></td>';
       }).join('') + '<td class="no-print"><button type="button" class="btn small ghost" data-del="' + name + '" data-r="' + i + '" aria-label="' + esc(t.del) + '">✕</button></td></tr>';
     });
     return h + '</tbody></table></div>';
@@ -131,7 +162,7 @@
   /* ---------- print preview ---------- */
   function line(id, opts) {
     var v = vals[id];
-    var text = v ? esc(v) : '<span class="blank"></span>';
+    var text = v ? esc(opts && opts.amount ? amountText(v) : v) : '<span class="blank"></span>';
     if (v && id.indexOf('date') >= 0 || v && id === 'w_dob') {
       try { text = esc(new Date(v + 'T00:00:00').toLocaleDateString(SQ.langInfo().locale)); } catch (e) {}
     }
@@ -142,7 +173,7 @@
     var tt = T().tables[name], cols = F.tables[name];
     if (!rows[name].length) return '<p class="muted">—</p>';
     return '<table class="w-table"><thead><tr>' + tt.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      rows[name].map(function (r) { return '<tr>' + cols.map(function (c) { return '<td>' + esc(r[c] || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+      rows[name].map(function (r) { return '<tr>' + cols.map(function (c) { return '<td>' + esc(c === 'amount' ? amountText(r[c]) : r[c] || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
   }
   function updatePreview() {
     var t = T(), p = t.print, el = document.getElementById('paper');
@@ -152,7 +183,7 @@
       if (s.glossary) return;
       h += '<h3>' + t.sections[s.id].title + '</h3><div class="print-box">';
       if (s.id === 'sec2') h += '<p style="white-space:pre-wrap" class="bidi-lines">' + esc(vals.t_shahada || '') + '</p>';
-      else (s.fields || []).forEach(function (f) { if (f[1] !== 'shahada') h += line(f[0], { pre: f[1] === 'textarea' }); });
+      else (s.fields || []).forEach(function (f) { if (f[1] !== 'shahada') h += line(f[0], { pre: f[1] === 'textarea', amount: f[1] === 'number' }); });
       if (s.table) h += printTable(s.table);
       (s.more || []).forEach(function (f) { if (vals[f[0]]) h += line(f[0], { pre: f[1] === 'textarea' }); });
       h += '</div>';
@@ -182,13 +213,15 @@
   }
 
   /* ---------- session autosave (survives a reload; gone when the tab closes) ---------- */
-  var SKEY = 'sq_session_waseya', dirty = false, saveTimer;
+  var SKEY = 'sq_session_waseya', saveTimer;
+  var dirty = false;     // edited since the last download: warn before leaving the page
+  var unsaved = false;   // not in any downloaded draft (also after a reload): ask before replacing it
   function hasContent() {
     return Object.keys(vals).some(function (k) { return k !== 't_shahada' && k !== 'will_date' && k !== 'third_total' && String(vals[k] || '').trim(); }) ||
       Object.keys(rows).some(function (k) { return rows[k].length; });
   }
   function autosave() {
-    dirty = true;
+    dirty = unsaved = true;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       try { if (hasContent()) sessionStorage.setItem(SKEY, JSON.stringify(collect())); else sessionStorage.removeItem(SKEY); } catch (e) {}
@@ -199,19 +232,30 @@
   function collect() {
     var fields = {};
     F.sections.forEach(function (s) { (s.fields || []).concat(s.more || []).forEach(function (f) { fields[f[0]] = vals[f[0]] || ''; }); });
-    return { fields: fields, tables: JSON.parse(JSON.stringify(rows)), meta: { savedAt: new Date().toISOString(), version: 2 } };
+    return { fields: fields, tables: JSON.parse(JSON.stringify(rows)), meta: { savedAt: new Date().toISOString(), version: 3 } };
   }
+  function blank() { return { t_shahada: T().shahadaDefault, will_date: today() }; }
+  /** Replaces everything with the draft's content: nothing from the previous will stays behind. */
   function apply(data) {
-    var f = data.fields || {};
-    // Number boxes only accept plain numbers, so amounts written like "90,000" are normalised.
-    var plain = function (v) { v = v == null ? '' : String(v); return v.trim() && isNaN(Number(v)) ? String(num(v)) : v; };
-    Object.keys(f).forEach(function (k) { vals[k] = f[k]; });
-    F.sections.forEach(function (s) { (s.fields || []).forEach(function (fd) { if (fd[1] === 'number' && fd[0] in f) vals[fd[0]] = plain(f[fd[0]]); }); });
-    Object.keys(F.tables).forEach(function (k) {
-      rows[k] = ((data.tables || {})[k] || []).map(function (r) {
-        var o = {}; F.tables[k].forEach(function (c) { o[c] = c === 'amount' ? plain(r[c]) : r[c] == null ? '' : String(r[c]); }); return o;
+    if (!data || typeof data !== 'object' || !data.fields || typeof data.fields !== 'object' || Array.isArray(data.fields)) throw new Error('not a draft');
+    // Since version 3 amounts are saved as plain numbers; before that, as they were typed.
+    var amount = (data.meta || {}).version >= 3 ? function (v) { return v == null || v === '' || isNaN(Number(v)) ? '' : String(v); } : plain;
+    var v = blank(), r = {};
+    F.sections.forEach(function (s) {
+      (s.fields || []).concat(s.more || []).forEach(function (fd) {
+        var x = data.fields[fd[0]];
+        if (x === undefined) return;
+        v[fd[0]] = fd[1] === 'number' ? amount(x) : x === null ? '' : String(x);
       });
     });
+    Object.keys(F.tables).forEach(function (k) {
+      var list = (data.tables || {})[k];
+      r[k] = (Array.isArray(list) ? list : []).map(function (row) {
+        var o = {}; F.tables[k].forEach(function (c) { var x = (row || {})[c]; o[c] = c === 'amount' ? amount(x) : x == null ? '' : String(x); }); return o;
+      });
+    });
+    vals = v;
+    rows = r;
   }
   function download() {
     var name = (String(vals.w_name || '').trim() || T().draftName) + '.json';
@@ -222,17 +266,17 @@
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-    dirty = false;
+    dirty = unsaved = false;
     SQ.toast(T().toastSaved);
   }
 
   function resetAll() {
     if (!window.confirm(T().confirmReset)) return;
-    vals = { t_shahada: T().shahadaDefault, will_date: today() };
+    vals = blank();
     rows = { debts: [], thirds: [], heirs: [] };
     renderForm();
     recalc();
-    dirty = false;
+    dirty = unsaved = false;
     try { sessionStorage.removeItem(SKEY); } catch (e) {}
   }
 
@@ -241,21 +285,40 @@
     var app = document.getElementById('app');
     app.addEventListener('input', function (e) {
       var el = e.target;
-      if (el.dataset.f) { vals[el.dataset.f] = el.value; }
-      else if (el.dataset.t) { rows[el.dataset.t][Number(el.dataset.r)][el.dataset.c] = el.value; }
+      var v = 'amount' in el.dataset ? plain(el.value) : el.value;
+      if (el.dataset.f) { vals[el.dataset.f] = v; }
+      else if (el.dataset.t) { rows[el.dataset.t][Number(el.dataset.r)][el.dataset.c] = v; }
       else return;
       recalc();
       autosave();
     });
+    // Plain digits while typing; on leaving the box, the amount as it was read, so a misreading is seen at once.
+    var kept = function (el) { return el.dataset.f ? vals[el.dataset.f] : (rows[el.dataset.t][Number(el.dataset.r)] || {})[el.dataset.c]; };
+    app.addEventListener('focusin', function (e) {
+      var el = e.target;
+      if (!('amount' in el.dataset)) return;
+      var now = amountEdit(kept(el));
+      if (el.value === now) return;
+      var all = el.selectionStart === 0 && el.selectionEnd === el.value.length;   // Tab selects the whole box: keep it so
+      el.value = now;
+      if (all) el.select();
+    });
+    app.addEventListener('focusout', function (e) {
+      if (!('amount' in e.target.dataset)) return;
+      if (/\S/.test(e.target.value) && plain(e.target.value) === '') SQ.toast(T().badAmount);
+      e.target.value = amountText(kept(e.target));
+    });
     app.addEventListener('change', function (e) {
       if (e.target.id !== 'fileLoad') return;
-      var file = e.target.files && e.target.files[0];
+      var input = e.target, file = input.files && input.files[0];
       if (!file) return;
       file.text().then(function (txt) {
+        input.value = '';   // so the same file can be chosen again
+        if (unsaved && hasContent() && !window.confirm(T().confirmLoad)) return;
         apply(JSON.parse(txt));
         renderForm();
         recalc();
-        dirty = false;
+        dirty = unsaved = false;
         try { sessionStorage.setItem(SKEY, JSON.stringify(collect())); } catch (e) {}
         SQ.toast(T().toastLoaded);
       }).catch(function () { window.alert(T().loadError); });
@@ -285,11 +348,11 @@
   SQ.ready(function () {
     SQ.pageKey = 'waseya';
     F = SQ.waseyaForm;
-    vals = { t_shahada: T().shahadaDefault, will_date: today() };
+    vals = blank();
     var restored = false;
     try {
       var raw = sessionStorage.getItem(SKEY);
-      if (raw) { apply(JSON.parse(raw)); restored = true; }
+      if (raw) { apply(JSON.parse(raw)); restored = unsaved = true; }
     } catch (e) {}
     if (isDefaultShahada(vals.t_shahada)) vals.t_shahada = T().shahadaDefault;
     SQ.setMeta(T().meta.title, T().meta.desc);

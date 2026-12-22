@@ -208,7 +208,7 @@
     }
     var ad = c.advice && c.advice[u];
     if (!ad) return '';
-    var body = SQ.rich(ad.body) + tipsHTML(ad.tips, ad.tipsTitle);
+    var body = SQ.rich(ad.body) + tipsHTML(ad.tips, ad.tipsTitle) + SQ.rich(ad.after);
     if (p < cfg.target) {
       return '<div class="tip ' + LVL_CLASS[lv] + '">' + head(ad.title || name) + body + '</div>';
     }
@@ -311,6 +311,9 @@
       try { history.pushState({ sqPage: i }, ''); } catch (e) {}
     }
     try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    // The button that was pressed is gone: move keyboard and screen-reader users to the new step's heading.
+    var head = secs[i] && (secs[i].querySelector('h1, h2') || secs[i]);
+    if (head) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
   }
 
   function flagMissing(q) {
@@ -415,6 +418,7 @@
     } else if (name === 'print') {
       window.print();
     } else if (name === 'save') {
+      if (!hasProgress()) { SQ.toast(t('nothingToSave')); return; }   // never replace a good save with an empty one
       var ok = SQ.store.set(SAVE_KEY(), JSON.stringify({ v: 2, answers: state.answers, promise: state.promise, page: state.page, savedAt: new Date().toISOString() }));
       SQ.toast(ok ? t('saved') : '❌');
     } else if (name === 'load') {

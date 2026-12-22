@@ -115,6 +115,8 @@ SQ.register('waseya', 'da', {
   toastSaved: '💾 Kladden er downloadet',
   toastLoaded: '📂 Kladden er åbnet',
   loadError: 'Filen kunne ikke åbnes. Sørg for, at det er en kladde gemt fra denne side.',
+  confirmLoad: 'Kladden erstatter det, du har skrevet her, og som du ikke har hentet ned. Vil du fortsætte?',
+  badAmount: '⚠️ Skriv beløbet med tal, f.eks. 50000',
   confirmReset: 'Vil du rydde alle felter og tabeller?',
   confirmClearTable: 'Vil du rydde denne tabel?',
   footer: {

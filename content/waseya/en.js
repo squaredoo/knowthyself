@@ -115,6 +115,8 @@ SQ.register('waseya', 'en', {
   toastSaved: '💾 Draft downloaded',
   toastLoaded: '📂 Draft opened',
   loadError: 'The file could not be opened. Make sure it is a draft saved from this page.',
+  confirmLoad: 'Opening this draft replaces what you have written here, which you have not downloaded. Continue?',
+  badAmount: '⚠️ Write the amount in numbers, e.g. 50000',
   confirmReset: 'Clear all fields and tables?',
   confirmClearTable: 'Clear this table?',
   footer: {
