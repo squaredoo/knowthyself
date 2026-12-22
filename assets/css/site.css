@@ -41,7 +41,7 @@
 html[data-theme="light"]{
   --bg1:#f6f1e4;
   --bg2:#ece3cd;
-  --gold:#8a6a1f;
+  --gold:#80621b;
   --gold-strong:#6f5416;
   --text:#1f2f2b;
   --muted:#55625e;
@@ -51,6 +51,11 @@ html[data-theme="light"]{
   --line:rgba(138,106,31,.22);
   --line-strong:rgba(138,106,31,.5);
   --shadow:0 14px 34px rgba(60,48,20,.14);
+  /* Score colours dark enough to read as text on cream (at least 4.5:1). */
+  --ok:#1a754d;
+  --mid:#806000;
+  --low:#a94f0c;
+  --bad:#bf2f2f;
   color-scheme:light;
 }
 
@@ -74,6 +79,7 @@ a{color:var(--gold-strong)}
 img{max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}   /* headings that receive focus when a new step opens */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Top bar ---------- */
@@ -377,6 +383,7 @@ html[data-theme="light"] .avatar{background:#2f4b44}
 .w-head{margin-bottom:16px}
 .w-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
 .w-nav{position:sticky;top:70px;padding:16px;max-height:calc(100vh - 90px);overflow:auto}
+html:not([data-theme="light"]) .w-nav:before{inset:0}   /* the panel scrolls, so its pattern must not stick out */
 .w-nav-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .w-nav nav{display:grid;gap:2px;margin-bottom:12px}
 .w-nav a{color:var(--text);text-decoration:none;padding:7px 10px;border-radius:10px;font-size:14.5px}
@@ -384,7 +391,7 @@ html[data-theme="light"] .avatar{background:#2f4b44}
 .w-nav a:hover{background:var(--surface-2)}
 @media (max-width:900px){
   .w-grid{grid-template-columns:1fr}
-  .w-nav{position:static;max-height:none}
+  .w-nav{position:relative;top:auto;max-height:none}   /* relative: keeps the panel's pattern inside it */
   .w-nav nav{display:flex;flex-wrap:wrap;gap:6px}
   .w-nav a{border:1px solid var(--line);padding:5px 10px}
   .w-nav a small{display:none}
